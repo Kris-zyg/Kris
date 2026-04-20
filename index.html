@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 基础知识练习</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #764ba2;
+        }
+        .output {
+            background: #2d3748;
+            color: #68d391;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript 基础知识练习</h1>
+        
+        <div class="section">
+            <h2>1. 变量的定义与类型</h2>
+            <p>JavaScript 中有三种声明变量的方式：var、let、const</p>
+            <button onclick="demoVariables()">运行变量演示</button>
+            <div id="varOutput" class="output">点击按钮查看结果...</div>
+        </div>
+
+        <div class="section">
+            <h2>2. 表达式与运算符</h2>
+            <p>算术表达式、比较表达式、逻辑表达式</p>
+            <button onclick="demoExpressions()">运行表达式演示</button>
+            <div id="exprOutput" class="output">点击按钮查看结果...</div>
+        </div>
+
+        <div class="section">
+            <h2>3. 流程控制</h2>
+            <p>条件语句（if/else）、循环语句（for、while）</p>
+            <button onclick="demoFlowControl()">运行流程控制演示</button>
+            <div id="flowOutput" class="output">点击按钮查看结果...</div>
+        </div>
+
+        <div class="section">
+            <h2>4. 函数</h2>
+            <p>函数声明、函数表达式、箭头函数</p>
+            <button onclick="demoFunctions()">运行函数演示</button>
+            <div id="funcOutput" class="output">点击按钮查看结果...</div>
+        </div>
+
+        <div class="section">
+            <h2>5. 综合练习</h2>
+            <p>综合运用以上知识：计算 BMI 指数</p>
+            <input type="number" id="height" placeholder="身高（米）" step="0.01" value="1.75">
+            <input type="number" id="weight" placeholder="体重（公斤）" step="0.1" value="70">
+            <button onclick="calculateBMI()">计算 BMI</button>
+            <div id="bmiOutput" class="output">输入身高体重后点击计算...</div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 1. 变量的定义与类型 ====================
+        function demoVariables() {
+            let output = "=== 变量定义与类型 ===\n\n";
+            
+            // var - 函数作用域，可重复声明（不推荐）
+            var name = "张三";
+            var name = "李四"; // 不会报错
+            
+            // let - 块级作用域，不可重复声明
+            let age = 20;
+            // let age = 21; // 会报错
+            
+            // const - 常量，声明时必须初始化，不可重新赋值
+            const PI = 3.14159;
+            // PI = 3.14; // 会报错
+            
+            // 基本数据类型
+            let str = "字符串类型 (string)";
+            let num = 42;                    // 数字类型 (number)
+            let bool = true;                 // 布尔类型 (boolean)
+            let und = undefined;             // 未定义 (undefined)
+            let nul = null;                  // 空值 (null)
+            let sym = Symbol('desc');        // 符号类型 (symbol)
+            let big = 9007199254740991n;     // 大整数 (bigint)
+            
+            // 引用数据类型
+            let arr = [1, 2, 3];             // 数组 (object)
+            let obj = { name: "对象", type: "object" }; // 对象
+            let fn = function() {};          // 函数 (function)
+            
+            output += `var name: ${name}\n`;
+            output += `let age: ${age}\n`;
+            output += `const PI: ${PI}\n\n`;
+            
+            output += "数据类型检测（typeof）：\n";
+            output += `typeof str: ${typeof str}\n`;
+            output += `typeof num: ${typeof num}\n`;
+            output += `typeof bool: ${typeof bool}\n`;
+            output += `typeof und: ${typeof und}\n`;
+            output += `typeof nul: ${typeof nul} (历史遗留bug)\n`;
+            output += `typeof sym: ${typeof sym}\n`;
+            output += `typeof big: ${typeof big}\n`;
+            output += `typeof arr: ${typeof arr}\n`;
+            output += `typeof obj: ${typeof obj}\n`;
+            output += `typeof fn: ${typeof fn}\n`;
+            
+            document.getElementById('varOutput').textContent = output;
+        }
+
+        // ==================== 2. 表达式与运算符 ====================
+        function demoExpressions() {
+            let output = "=== 表达式与运算符 ===\n\n";
+            
+            // 算术表达式
+            let a = 10, b = 3;
+            output += `算术表达式 (a=10, b=3)：\n`;
+            output += `a + b = ${a + b}\n`;
+            output += `a - b = ${a - b}\n`;
+            output += `a * b = ${a * b}\n`;
+            output += `a / b = ${a / b}\n`;
+            output += `a % b = ${a % b} (取余)\n`;
+            output += `a ** b = ${a ** b} (幂运算)\n\n`;
+            
+            // 比较表达式
+            output += `比较表达式：\n`;
+            output += `a > b: ${a > b}\n`;
+            output += `a == "10": ${a == "10"} (松散相等，会进行类型转换)\n`;
+            output += `a === "10": ${a === "10"} (严格相等，推荐)\n`;
+            output += `a != b: ${a != b}\n`;
+            output += `a !== b: ${a !== b}\n\n`;
+            
+            // 逻辑表达式
+            let x = true, y = false;
+            output += `逻辑表达式 (x=true, y=false)：\n`;
+            output += `x && y: ${x && y} (逻辑与)\n`;
+            output += `x || y: ${x || y} (逻辑或)\n`;
+            output += `!x: ${!x} (逻辑非)\n`;
+            output += `!y: ${!y}\n\n`;
+            
+            // 赋值表达式
+            let c = 5;
+            output += `赋值表达式 (c=5)：\n`;
+            output += `c += 3: ${c += 3} (c = c + 3)\n`;
+            output += `c *= 2: ${c *= 2} (c = c * 2)\n`;
+            
+            document.getElementById('exprOutput').textContent = output;
+        }
+
+        // ==================== 3. 流程控制 ====================
+        function demoFlowControl() {
+            let output = "=== 流程控制 ===\n\n";
+            
+            // if/else if/else
+            let score = 85;
+            output += `条件判断 (score=${score})：\n`;
+            if (score >= 90) {
+                output += "成绩等级：A (优秀)\n";
+            } else if (score >= 80) {
+                output += "成绩等级：B (良好)\n";
+            } else if (score >= 60) {
+                output += "成绩等级：C (及格)\n";
+            } else {
+                output += "成绩等级：D (不及格)\n";
+            }
+            
+            // switch
+            let day = new Date().getDay();
+            let dayName;
+            switch(day) {
+                case 0: dayName = "星期日"; break;
+                case 1: dayName = "星期一"; break;
+                case 2: dayName = "星期二"; break;
+                case 3: dayName = "星期三"; break;
+                case 4: dayName = "星期四"; break;
+                case 5: dayName = "星期五"; break;
+                case 6: dayName = "星期六"; break;
+                default: dayName = "未知";
+            }
+            output += `\n今天${dayName} (switch语句)\n`;
+            
+            // for 循环
+            output += `\nfor 循环 (1-5的平方)：\n`;
+            for (let i = 1; i <= 5; i++) {
+                output += `${i}² = ${i * i}  `;
+            }
+            
+            // while 循环
+            output += `\n\nwhile 循环 (计算 1+2+...+10)：\n`;
+            let sum = 0, j = 1;
+            while (j <= 10) {
+                sum += j;
+                j++;
+            }
+            output += `sum = ${sum}\n`;
+            
+            // do...while
+            output += `\ndo...while 循环 (至少执行一次)：\n`;
+            let k = 1;
+            do {
+                output += `第${k}次执行  `;
+                k++;
+            } while (k <= 3);
+            
+            // 三元运算符
+            let age = 18;
+            output += `\n\n三元运算符 (age=${age})：\n`;
+            output += `${age >= 18 ? "已成年" : "未成年"}\n`;
+            
+            document.getElementById('flowOutput').textContent = output;
+        }
+
+        // ==================== 4. 函数 ====================
+        function demoFunctions() {
+            let output = "=== 函数 ===\n\n";
+            
+            // 1. 函数声明
+            function add(a, b) {
+                return a + b;
+            }
+            output += `函数声明：add(3, 5) = ${add(3, 5)}\n`;
+            
+            // 2. 函数表达式
+            const multiply = function(a, b) {
+                return a * b;
+            };
+            output += `函数表达式：multiply(4, 6) = ${multiply(4, 6)}\n`;
+            
+            // 3. 箭头函数
+            const divide = (a, b) => a / b;
+            output += `箭头函数：divide(10, 2) = ${divide(10, 2)}\n`;
+            
+            // 4. 默认参数
+            function greet(name = "访客") {
+                return `你好，${name}！`;
+            }
+            output += `\n默认参数：greet() = "${greet()}"\n`;
+            output += `默认参数：greet("小明") = "${greet("小明")}"\n`;
+            
+            // 5. 剩余参数
+            function sumAll(...numbers) {
+                return numbers.reduce((total, num) => total + num, 0);
+            }
+            output += `\n剩余参数：sumAll(1, 2, 3, 4, 5) = ${sumAll(1, 2, 3, 4, 5)}\n`;
+            
+            // 6. 回调函数
+            function processData(data, callback) {
+                return callback(data);
+            }
+            const double = x => x * 2;
+            output += `回调函数：processData(5, double) = ${processData(5, double)}\n`;
+            
+            // 7. 闭包
+            function createCounter() {
+                let count = 0;
+                return function() {
+                    return ++count;
+                };
+            }
+            const counter = createCounter();
+            output += `\n闭包：counter() = ${counter()}\n`;
+            output += `闭包：counter() = ${counter()}\n`;
+            output += `闭包：counter() = ${counter()}\n`;
+            
+            // 8. 递归
+            function factorial(n) {
+                if (n <= 1) return 1;
+                return n * factorial(n - 1);
+            }
+            output += `\n递归：factorial(5) = ${factorial(5)}\n`;
+            
+            document.getElementById('funcOutput').textContent = output;
+        }
+
+        // ==================== 5. 综合练习：BMI 计算器 ====================
+        function calculateBMI() {
+            let height = parseFloat(document.getElementById('height').value);
+            let weight = parseFloat(document.getElementById('weight').value);
+            
+            if (!height || !weight || height <= 0 || weight <= 0) {
+                document.getElementById('bmiOutput').textContent = "请输入有效的身高和体重！";
+                return;
+            }
+            
+            // BMI = 体重(kg) / 身高(m)²
+            let bmi = weight / (height * height);
+            bmi = Math.round(bmi * 100) / 100; // 保留两位小数
+            
+            let category;
+            if (bmi < 18.5) {
+                category = "偏瘦";
+            } else if (bmi < 24) {
+                category = "正常";
+            } else if (bmi < 28) {
+                category = "偏胖";
+            } else {
+                category = "肥胖";
+            }
+            
+            let output = `=== BMI 计算结果 ===\n`;
+            output += `身高：${height} m\n`;
+            output += `体重：${weight} kg\n`;
+            output += `BMI 指数：${bmi}\n`;
+            output += `体型判断：${category}\n\n`;
+            output += `参考标准：\n`;
+            output += `偏瘦：< 18.5\n`;
+            output += `正常：18.5 - 23.9\n`;
+            output += `偏胖：24 - 27.9\n`;
+            output += `肥胖：≥ 28`;
+            
+            document.getElementById('bmiOutput').textContent = output;
+        }
+
+        // 页面加载时自动运行所有演示
+        window.onload = function() {
+            demoVariables();
+            demoExpressions();
+            demoFlowControl();
+            demoFunctions();
+        };
+    </script>
+</body>
+</html>
